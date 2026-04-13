@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano Clone de Açaí — Sete Colinas</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --roxo:     #3C3489;
+  --roxo-m:   #534AB7;
+  --roxo-lt:  #EEEDFE;
+  --coral:    #D85A30;
+  --coral-lt: #FAECE7;
+  --verde:    #0F6E56;
+  --verde-lt: #E1F5EE;
+  --amber:    #BA7517;
+  --amber-lt: #FAEEDA;
+  --azul:     #185FA5;
+  --azul-lt:  #E6F1FB;
+  --cinza:    #5F5E5A;
+  --cinza-lt: #F4F3EF;
+  --borda:    #E4E2DC;
+  --preto:    #1A1A1A;
+  --bg:       #FAFAF8;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--preto);font-size:15px;line-height:1.65}
+h1,h2,h3,h4,.syne{font-family:'Syne',sans-serif}
+
+/* HERO */
+.hero{background:var(--preto);color:#fff;padding:72px 40px 64px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 90% at 95% 5%,#534AB722,transparent 60%),
+             radial-gradient(ellipse 50% 60% at 5% 95%,#D85A3018,transparent 55%)}
+.hero::after{
+  content:'CLONE';font-family:'Syne',sans-serif;font-size:200px;font-weight:800;
+  position:absolute;right:-20px;top:50%;transform:translateY(-50%);
+  color:#fff;opacity:.03;line-height:1;letter-spacing:-.05em;pointer-events:none}
+.hero-inner{max-width:1000px;margin:0 auto;position:relative;z-index:1}
+.eyebrow{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:#AFA9EC;margin-bottom:20px;
+  display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:28px;height:2px;background:var(--coral);display:block}
+.hero h1{font-size:clamp(32px,5.5vw,58px);font-weight:800;line-height:1.06;letter-spacing:-.025em;margin-bottom:16px}
+.hero h1 em{font-style:normal;color:#CECBF6}
+.hero-sub{font-size:15px;color:#888780;max-width:520px;font-weight:300;line-height:1.65;margin-bottom:44px}
+.hero-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:48px}
+.pill{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;padding:6px 14px;border-radius:99px;border:1px solid}
+.pill-roxo{background:var(--roxo-lt);color:var(--roxo);border-color:var(--roxo-m)40}
+.pill-coral{background:var(--coral-lt);color:var(--coral);border-color:var(--coral)40}
+.pill-verde{background:var(--verde-lt);color:var(--verde);border-color:var(--verde)40}
+.pill-amber{background:var(--amber-lt);color:var(--amber);border-color:var(--amber)40}
+.hero-stats{display:flex;gap:0;flex-wrap:wrap;border-top:1px solid #FFFFFF10;padding-top:36px}
+.stat{padding:0 36px 0 0;margin-right:36px;border-right:1px solid #FFFFFF12}
+.stat:last-child{border-right:none;margin-right:0}
+.stat-v{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:#fff;line-height:1;margin-bottom:4px}
+.stat-v span{font-size:16px}
+.stat-l{font-size:10px;color:#888780;text-transform:uppercase;letter-spacing:.1em;font-weight:300}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(250,250,248,.95);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--borda)}
+.nav-inner{max-width:1000px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.na{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--cinza);text-decoration:none;padding:13px 16px;
+  border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
+.na:hover,.na.active{color:var(--roxo);border-color:var(--roxo)}
+
+/* LAYOUT */
+.wrap{max-width:1000px;margin:0 auto;padding:0 40px}
+section{padding:64px 0 0}
+section:last-of-type{padding-bottom:80px}
+.sec-tag{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;margin-bottom:6px}
+.sec-title{font-size:clamp(22px,3.5vw,34px);font-weight:800;letter-spacing:-.02em;
+  line-height:1.1;margin-bottom:8px}
+.sec-desc{color:var(--cinza);max-width:580px;font-weight:300;margin-bottom:36px;font-size:14px}
+.divider{width:100%;height:1px;background:var(--borda);margin:56px 0 0}
+
+/* CLONES GRID */
+.clones-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:28px}
+.clone-card{background:#fff;border:1px solid var(--borda);border-radius:14px;
+  overflow:hidden;text-align:center;transition:transform .2s,box-shadow .2s}
+.clone-card:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(0,0,0,.08)}
+.clone-card.destaque{border:2px solid var(--roxo-m);background:var(--roxo-lt)}
+.clone-top{padding:16px 10px 10px;background:var(--roxo);color:#fff}
+.clone-card.destaque .clone-top{background:var(--roxo-m)}
+.clone-tamanho{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;line-height:1}
+.clone-unidade{font-size:10px;opacity:.7;margin-top:2px}
+.clone-body{padding:12px 10px 14px}
+.clone-serve{font-size:10px;color:var(--cinza);text-transform:uppercase;
+  letter-spacing:.08em;margin-bottom:8px;font-family:'Syne',sans-serif;font-weight:600}
+.clone-de{font-size:11px;color:var(--cinza);text-decoration:line-through}
+.clone-por{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--roxo);line-height:1}
+.clone-economia{font-size:10px;color:var(--verde);font-weight:600;margin-top:4px}
+.clone-star{font-size:10px;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--roxo-m);margin-top:6px}
+.clone-regra{background:var(--cinza-lt);border-radius:8px;padding:10px 14px;font-size:12px;
+  color:var(--cinza);line-height:1.5;border-left:3px solid var(--roxo-m)}
+
+/* ESTRATÉGIA DE PRODUTO */
+.combo-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;
+  border-radius:12px;overflow:hidden;border:1px solid var(--borda)}
+.combo-table thead tr{background:var(--roxo);color:#fff}
+.combo-table th{padding:11px 14px;text-align:left;font-family:'Syne',sans-serif;
+  font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.combo-table td{padding:10px 14px;vertical-align:middle;border-bottom:1px solid var(--borda)}
+.combo-table tr:last-child td{border-bottom:none}
+.combo-table tr:nth-child(even) td{background:var(--cinza-lt)}
+.badge{font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;padding:3px 8px;border-radius:99px;display:inline-block}
+.badge-roxo{background:var(--roxo-lt);color:var(--roxo)}
+.badge-coral{background:var(--coral-lt);color:var(--coral)}
+.badge-verde{background:var(--verde-lt);color:var(--verde)}
+.badge-amber{background:var(--amber-lt);color:var(--amber)}
+
+/* DISTRIBUIÇÃO DE VERBA */
+.verba-wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.verba-card{background:#fff;border:1px solid var(--borda);border-radius:14px;overflow:hidden}
+.verba-header{padding:18px 22px;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.verba-header-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700}
+.verba-total{font-family:'Syne',sans-serif;font-size:22px;font-weight:800}
+.verba-row{display:flex;justify-content:space-between;align-items:center;
+  padding:11px 22px;border-top:1px solid var(--borda);font-size:13px}
+.verba-label{color:var(--cinza);display:flex;align-items:center;gap:8px}
+.verba-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.verba-val{font-family:'Syne',sans-serif;font-weight:700;font-size:14px}
+.verba-pct{font-size:11px;color:var(--cinza);font-weight:400}
+.verba-row.total{background:var(--cinza-lt);font-weight:600}
+.verba-row.total .verba-label{color:var(--preto);font-weight:600}
+
+/* BARRA VISUAL DE DISTRIBUIÇÃO */
+.dist-bar{height:10px;border-radius:99px;overflow:hidden;display:flex;margin:20px 0 8px}
+.dist-seg{height:100%;transition:width .8s ease}
+.dist-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--cinza)}
+.dist-legend-item{display:flex;align-items:center;gap:5px}
+.dist-legend-dot{width:8px;height:8px;border-radius:50%}
+
+/* PROJEÇÃO */
+.proj-tabs{display:flex;gap:0;border:1px solid var(--borda);border-radius:10px;
+  overflow:hidden;background:#fff;margin-bottom:24px;width:fit-content}
+.proj-tab{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;padding:10px 20px;cursor:pointer;color:var(--cinza);
+  border-right:1px solid var(--borda);transition:background .15s,color .15s}
+.proj-tab:last-child{border-right:none}
+.proj-tab.active{background:var(--roxo);color:#fff}
+.proj-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;
+  border-radius:12px;overflow:hidden;border:1px solid var(--borda)}
+.proj-table thead tr{background:var(--azul);color:#fff}
+.proj-table th{padding:11px 14px;text-align:center;font-family:'Syne',sans-serif;
+  font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.proj-table th:first-child{text-align:left}
+.proj-table td{padding:10px 14px;text-align:center;font-size:13px;border-bottom:1px solid var(--borda)}
+.proj-table td:first-child{text-align:left;font-weight:500;color:var(--preto)}
+.proj-table tr:last-child td{border-bottom:none}
+.proj-table tr:nth-child(even) td{background:var(--cinza-lt)}
+.proj-table .roas{font-family:'Syne',sans-serif;font-weight:800;color:var(--azul)}
+.proj-table .roas-row td{background:var(--azul-lt)!important;color:var(--azul);
+  font-family:'Syne',sans-serif;font-weight:800}
+.proj-table .roas-row td:first-child{color:var(--azul)}
+.proj-panel{display:none}
+.proj-panel.active{display:block}
+
+/* MÉTRICAS CARDS */
+.met-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.met-card{background:#fff;border:1px solid var(--borda);border-radius:12px;padding:18px 16px;text-align:center}
+.met-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:4px}
+.met-name{font-size:11px;color:var(--cinza);font-weight:500;margin-bottom:6px}
+.met-bench{font-size:10px;font-weight:600;font-family:'Syne',sans-serif;
+  padding:2px 8px;border-radius:99px;display:inline-block}
+
+/* COPY ADS */
+.copy-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.copy-card{background:#fff;border:1px solid var(--borda);border-radius:14px;overflow:hidden}
+.copy-header{padding:14px 18px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:#fff;display:flex;align-items:center;gap:8px}
+.copy-body{padding:16px 18px}
+.copy-headline{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;
+  color:var(--preto);line-height:1.2;margin-bottom:8px}
+.copy-text{font-size:13px;color:var(--cinza);line-height:1.55;margin-bottom:10px}
+.copy-cta{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--roxo);border:1.5px solid var(--roxo);
+  border-radius:99px;padding:5px 14px;display:inline-block}
+.copy-tag{font-size:10px;color:var(--cinza);font-family:'Syne',sans-serif;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;margin-top:10px;padding-top:10px;
+  border-top:1px solid var(--borda)}
+
+/* CRONOGRAMA */
+.cron-wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cron-semana{background:#fff;border:1px solid var(--borda);border-radius:12px;overflow:hidden}
+.cron-header{padding:12px 14px;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.cron-items{list-style:none}
+.cron-item{padding:9px 14px;border-top:1px solid var(--borda);font-size:12px;
+  color:var(--cinza);line-height:1.4;display:flex;gap:7px;align-items:flex-start}
+.cron-item::before{content:'›';font-weight:700;flex-shrink:0}
+
+/* ALERTAS */
+.alerta{background:var(--amber-lt);border:1px solid #EFC97050;border-radius:12px;
+  padding:15px 18px;font-size:13px;color:#7A4C08;line-height:1.55;
+  display:flex;gap:12px;align-items:flex-start;margin-top:16px}
+.alerta-i{font-size:17px;flex-shrink:0;margin-top:-1px}
+.dica{background:var(--roxo-lt);border:1px solid var(--roxo-m)30;border-radius:12px;
+  padding:15px 18px;font-size:13px;color:var(--roxo);line-height:1.55;
+  display:flex;gap:12px;align-items:flex-start;margin-top:16px}
+
+/* FOOTER */
+footer{background:var(--preto);color:#888780;text-align:center;padding:36px 40px;font-size:12px;margin-top:80px}
+footer strong{color:#fff;font-family:'Syne',sans-serif}
+
+/* ANIMATE */
+.fi{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.fi.v{opacity:1;transform:translateY(0)}
+
+@media(max-width:720px){
+  .wrap{padding:0 20px}
+  .hero{padding:48px 20px 44px}
+  .clones-grid{grid-template-columns:repeat(2,1fr)}
+  .met-grid{grid-template-columns:1fr 1fr}
+  .copy-grid{grid-template-columns:1fr}
+  .cron-wrap{grid-template-columns:1fr 1fr}
+  .verba-wrap{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Açaí Sete Colinas · Garanhuns-PE · Plano de Performance 2025</p>
+    <h1>Vender mais<br><em>Clone de Açaí</em><br>com R$ 2.000/mês</h1>
+    <p class="hero-sub">Plano focado no produto carro-chefe: os Clones de Açaí. Verba exclusiva de tráfego pago, segmentação local e criativos construídos em torno da proposta única de levar 2 copos pelo preço de 1.</p>
+    <div class="hero-pills">
+      <span class="pill pill-roxo">R$ 2.000/mês em Ads</span>
+      <span class="pill pill-coral">Meta Ads — Foco em Clone</span>
+      <span class="pill pill-verde">60 Dias de Execução</span>
+      <span class="pill pill-amber">Garanhuns-PE · Raio 8 km</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-v">R$2<span>k</span></div><div class="stat-l">Verba mensal em ads</div></div>
+      <div class="stat"><div class="stat-v">5</div><div class="stat-l">Tamanhos de Clone</div></div>
+      <div class="stat"><div class="stat-v">R$18<span>–54</span></div><div class="stat-l">Ticket do Clone (2 copos)</div></div>
+      <div class="stat"><div class="stat-v">3<span>x</span></div><div class="stat-l">Meta de ROAS em 60 dias</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="na" href="#produto">O Produto</a>
+    <a class="na" href="#verba">Distribuição de Verba</a>
+    <a class="na" href="#projecao">Projeções</a>
+    <a class="na" href="#criativos">Criativos</a>
+    <a class="na" href="#kpis">KPIs</a>
+    <a class="na" href="#cronograma">Cronograma</a>
+  </div>
+</nav>
+
+<!-- O PRODUTO -->
+<section id="produto">
+  <div class="wrap">
+    <p class="sec-tag" style="color:var(--roxo)">Produto Carro-Chefe</p>
+    <h2 class="sec-title">Os Clones de Açaí</h2>
+    <p class="sec-desc">Dois copos iguais pelo preço promocional. A mecânica do Clone é o maior argumento de venda — perfeito para compartilhar, para casais e para famílias.</p>
+
+    <div class="clones-grid fi">
+      <div class="clone-card">
+        <div class="clone-top">
+          <div class="clone-tamanho">200ml</div>
+          <div class="clone-unidade">400ml no total · 2 copos</div>
+        </div>
+        <div class="clone-body">
+          <div class="clone-serve">Serve 2 pessoas</div>
+          <div class="clone-de">De R$ 20,00</div>
+          <div class="clone-por">R$ 17,99</div>
+          <div class="clone-economia">Economia: R$ 2,01</div>
+        </div>
+      </div>
+      <div class="clone-card">
+        <div class="clone-top">
+          <div class="clone-tamanho">300ml</div>
+          <div class="clone-unidade">600ml no total · 2 copos</div>
+        </div>
+        <div class="clone-body">
+          <div class="clone-serve">Serve 2 pessoas</div>
+          <div class="clone-de">De R$ 30,00</div>
+          <div class="clone-por">R$ 27,99</div>
+          <div class="clone-economia">Economia: R$ 2,01</div>
+        </div>
+      </div>
+      <div class="clone-card destaque">
+        <div class="clone-top">
+          <div class="clone-tamanho">400ml</div>
+          <div class="clone-unidade">800ml no total · 2 copos</div>
+        </div>
+        <div class="clone-body">
+          <div class="clone-serve">Serve 2 pessoas</div>
+          <div class="clone-de">De R$ 36,00</div>
+          <div class="clone-por">R$ 33,99</div>
+          <div class="clone-economia">Economia: R$ 2,01</div>
+          <div class="clone-star">⭐ Foco dos Anúncios</div>
+        </div>
+      </div>
+      <div class="clone-card">
+        <div class="clone-top">
+          <div class="clone-tamanho">500ml</div>
+          <div class="clone-unidade">1L no total · 2 copos</div>
+        </div>
+        <div class="clone-body">
+          <div class="clone-serve">Serve 2 pessoas</div>
+          <div class="clone-de">De R$ 40,00</div>
+          <div class="clone-por">R$ 37,99</div>
+          <div class="clone-economia">Economia: R$ 2,01</div>
+        </div>
+      </div>
+      <div class="clone-card">
+        <div class="clone-top">
+          <div class="clone-tamanho">770ml</div>
+          <div class="clone-unidade">1,54L no total · 2 copos</div>
+        </div>
+        <div class="clone-body">
+          <div class="clone-serve">Serve 2 pessoas</div>
+          <div class="clone-de">De R$ 60,00</div>
+          <div class="clone-por">R$ 53,99</div>
+          <div class="clone-economia">Economia: R$ 6,01</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="clone-regra fi">
+      <strong>Regra do Clone:</strong> 1 creme + 2 complementos + 1 cobertura + 1 fruta. Os 2 copos precisam ser idênticos para garantir o preço promocional — sem alterações. Essa restrição é um <strong>argumento de venda</strong>, não um problema: reforça que é uma promoção real e cria senso de exclusividade no pedido.
+    </div>
+
+    <div class="divider" style="margin-top:32px"></div>
+
+    <div style="margin-top:40px">
+      <h3 class="syne" style="font-size:18px;font-weight:700;margin-bottom:16px">Estratégia de Produto: qual tamanho empurrar nos anúncios</h3>
+      <table class="combo-table fi">
+        <thead>
+          <tr>
+            <th>Clone</th>
+            <th>Preço Promo (2 copos)</th>
+            <th>Por copo</th>
+            <th>Posicionamento no Anúncio</th>
+            <th>Prioridade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>200ml</strong></td>
+            <td>R$ 17,99</td>
+            <td>R$ 9,00</td>
+            <td>Isca de entrada — menor barreira de preço</td>
+            <td><span class="badge badge-amber">Secundário</span></td>
+          </tr>
+          <tr>
+            <td><strong>300ml</strong></td>
+            <td>R$ 27,99</td>
+            <td>R$ 14,00</td>
+            <td>Opção intermediária para upsell</td>
+            <td><span class="badge badge-amber">Secundário</span></td>
+          </tr>
+          <tr>
+            <td><strong>400ml ⭐</strong></td>
+            <td>R$ 33,99</td>
+            <td>R$ 17,00</td>
+            <td><strong>CARRO-CHEFE dos anúncios</strong> — melhor equilíbrio entre preço, tamanho e margem</td>
+            <td><span class="badge badge-roxo">Principal</span></td>
+          </tr>
+          <tr>
+            <td><strong>500ml</strong></td>
+            <td>R$ 37,99</td>
+            <td>R$ 19,00</td>
+            <td>Anúncio de upgrades e famílias maiores</td>
+            <td><span class="badge badge-verde">Apoio</span></td>
+          </tr>
+          <tr>
+            <td><strong>770ml</strong></td>
+            <td>R$ 53,99</td>
+            <td>R$ 27,00</td>
+            <td>Anúncio de alto valor — para ocasiões especiais</td>
+            <td><span class="badge badge-coral">Premium</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="dica fi">
+        <span style="font-size:17px;flex-shrink:0">💡</span>
+        <span><strong>Por que o Clone 400ml é o foco?</strong> R$ 33,99 é o ponto de preço mais persuasivo: barato o suficiente para ser impulso, caro o suficiente para gerar margem. Nos anúncios, sempre mostrar "2 copos por R$ 33,99" — a divisão por 2 (R$ 16,99 por pessoa) é o argumento que fecha a venda.</span>
+      </div>
+    </div>
+    <div class="divider"></div>
+  </div>
+</section>
+
+<!-- DISTRIBUIÇÃO DE VERBA -->
+<section id="verba">
+  <div class="wrap">
+    <p class="sec-tag" style="color:var(--coral)">Investimento</p>
+    <h2 class="sec-title">Distribuição dos R$ 2.000/mês</h2>
+    <p class="sec-desc">100% da verba vai para Meta Ads. Distribuída em 3 campanhas com objetivos distintos: aquisição de novos clientes, retargeting e expansão por lookalike.</p>
+
+    <div class="dist-bar fi">
+      <div class="dist-seg" style="width:60%;background:var(--roxo-m)"></div>
+      <div class="dist-seg" style="width:25%;background:var(--coral)"></div>
+      <div class="dist-seg" style="width:15%;background:var(--verde)"></div>
+    </div>
+    <div class="dist-legend fi" style="margin-bottom:28px">
+      <div class="dist-legend-item"><div class="dist-legend-dot" style="background:var(--roxo-m)"></div>Aquisição 60% · R$ 1.200</div>
+      <div class="dist-legend-item"><div class="dist-legend-dot" style="background:var(--coral)"></div>Retargeting 25% · R$ 500</div>
+      <div class="dist-legend-item"><div class="dist-legend-dot" style="background:var(--verde)"></div>Lookalike 15% · R$ 300</div>
+    </div>
+
+    <div class="verba-wrap fi">
+      <!-- Campanha 1 -->
+      <div class="verba-card">
+        <div class="verba-header" style="background:var(--roxo-m)">
+          <div>
+            <div style="font-size:10px;opacity:.7;font-family:'Syne',sans-serif;letter-spacing:.15em;text-transform:uppercase;margin-bottom:4px">Campanha 1</div>
+            <div class="verba-header-title">Aquisição — Clone 400ml</div>
+          </div>
+          <div class="verba-total">R$ 1.200</div>
+        </div>
+        <div class="verba-row">
+          <span class="verba-label"><span class="verba-dot" style="background:var(--roxo-m)"></span>Objetivo</span>
+          <span class="verba-val" style="color:var(--roxo)">Tráfego para Cardápio</span>
+        </div>
+        <div class="verba-row">
+          <span class="verba-label"><span class="verba-dot" style="background:var(--roxo-m)"></span>Segmentação</span>
+          <span class="verba-val" style="color:var(--roxo)">Raio 5 km · 18–45 anos</span>
+        </div>
+        <div class="verba-row">
+          <span class="verba-label"><span class="verba-dot" style="background:var(--roxo-m)"></span>Formatos</span>
+          <span class="verba-val" style="color:var(--roxo)">Vídeo + Carrossel + Imagem</span>
+        </div>
+        <div class="verba-row">
+          <span class="verba-label"><span class="verba-dot" style="background:var(--roxo-m)"></span>Horário</span>
+          <span class="verba-val" style="color:var(--roxo)">11h–13h e 17h–21h</span>
+        </div>
+        <div class="verba-row">
+          <span class="verba-label"><span class="verba-dot" style="background:var(--roxo-m)"></span>Criativos ativos</span>
+          <span class="verba-val" style="color:var(--roxo)">Mínimo 3 em paralelo</span>
+        </div>
+        <div class="verba-row">
+          <span class="verba-label"><span class="verba-dot" style="background:var(--roxo-m)"></span>Budget diário</span>
+          <span class="verba-val" style="color:var(--roxo)">≈ R$ 40/dia</span>
+        </div>
+        <div class="verba-row total">
+          <span class="verba-label">Total mensal</span>
+          <span class="verba-val" style="color:var(--roxo)">R$ 1.200 <span class="verba-pct">(60%)</span></span>
+        </div>
+      </div>
+
+      <!-- Campanhas 2 e 3 -->
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="verba-card">
+          <div class="verba-header" style="background:var(--coral)">
+            <div>
+              <div style="font-size:10px;opacity:.7;font-family:'Syne',sans-serif;letter-spacing:.15em;text-transform:uppercase;margin-bottom:4px">Campanha 2</div>
+              <div class="verba-header-title">Retargeting — Visitantes</div>
+            </div>
+            <div class="verba-total">R$ 500</div>
+          </div>
+          <div class="verba-row">
+            <span class="verba-label"><span class="verba-dot" style="background:var(--coral)"></span>Público</span>
+            <span class="verba-val" style="color:var(--coral)">Visitantes do cardápio 7 dias</span>
+          </div>
+          <div class="verba-row">
+            <span class="verba-label"><span class="verba-dot" style="background:var(--coral)"></span>Criativo</span>
+            <span class="verba-val" style="color:var(--coral)">Oferta exclusiva ou urgência</span>
+          </div>
+          <div class="verba-row">
+            <span class="verba-label"><span class="verba-dot" style="background:var(--coral)"></span>Gancho</span>
+            <span class="verba-val" style="color:var(--coral)">"Seu Clone ainda está te esperando"</span>
+          </div>
+          <div class="verba-row total">
+            <span class="verba-label">Total mensal</span>
+            <span class="verba-val" style="color:var(--coral)">R$ 500 <span class="verba-pct">(25%)</span></span>
+          </div>
+        </div>
+
+        <div class="verba-card">
+          <div class="verba-header" style="background:var(--verde)">
+            <div>
+              <div style="font-size:10px;opacity:.7;font-family:'Syne',sans-serif;letter-spacing:.15em;text-transform:uppercase;margin-bottom:4px">Campanha 3</div>
+              <div class="verba-header-title">Lookalike — Expansão</div>
+            </div>
+            <div class="verba-total">R$ 300</div>
+          </div>
+          <div class="verba-row">
+            <span class="verba-label"><span class="verba-dot" style="background:var(--verde)"></span>Base</span>
+            <span class="verba-val" style="color:var(--verde)">Lookalike 1% dos melhores cliques</span>
+          </div>
+          <div class="verba-row">
+            <span class="verba-label"><span class="verba-dot" style="background:var(--verde)"></span>Criativo</span>
+            <span class="verba-val" style="color:var(--verde)">Mesmo da Campanha 1 vencedor</span>
+          </div>
+          <div class="verba-row">
+            <span class="verba-label"><span class="verba-dot" style="background:var(--verde)"></span>Ativa a partir de</span>
+            <span class="verba-val" style="color:var(--verde)">Dia 21 (dados suficientes)</span>
+          </div>
+          <div class="verba-row total">
+            <span class="verba-label">Total mensal</span>
+            <span class="verba-val" style="color:var(--verde)">R$ 300 <span class="verba-pct">(15%)</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alerta fi">
+      <span class="alerta-i">⚠️</span>
+      <span><strong>Regra de ouro da verba:</strong> Nunca aumente o orçamento de uma campanha mais de 20–30% de uma só vez. Aumentos maiores reiniciam a fase de aprendizado do algoritmo e podem dobrar o CPC temporariamente. Prefira aumentos graduais a cada 7 dias.</span>
+    </div>
+    <div class="divider"></div>
+  </div>
+</section>
+
+<!-- PROJEÇÕES -->
+<section id="projecao">
+  <div class="wrap">
+    <p class="sec-tag" style="color:var(--azul)">Projeções</p>
+    <h2 class="sec-title">Estimativa de Resultado</h2>
+    <p class="sec-desc">Projeção conservadora baseada em benchmarks do setor de alimentação no interior do Nordeste. Ticket médio calculado sobre o Clone 400ml (R$ 33,99) como base.</p>
+
+    <div class="proj-tabs">
+      <button class="proj-tab active" onclick="showTab('conservador',this)">Conservador</button>
+      <button class="proj-tab" onclick="showTab('moderado',this)">Moderado</button>
+      <button class="proj-tab" onclick="showTab('otimista',this)">Otimista</button>
+    </div>
+
+    <!-- CONSERVADOR -->
+    <div class="proj-panel active fi" id="tab-conservador">
+      <table class="proj-table">
+        <thead>
+          <tr>
+            <th>Métrica</th>
+            <th>Sem. 1–2</th>
+            <th>Sem. 3–4</th>
+            <th>Sem. 5–6</th>
+            <th>Sem. 7–8</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Verba investida (semana)</td><td>R$ 500</td><td>R$ 500</td><td>R$ 500</td><td>R$ 500</td></tr>
+          <tr><td>Cliques no cardápio</td><td>500</td><td>700</td><td>900</td><td>1.100</td></tr>
+          <tr><td>Taxa de conversão (cardápio→pedido)</td><td>4%</td><td>5%</td><td>6%</td><td>7%</td></tr>
+          <tr><td>Pedidos via anúncio</td><td>20</td><td>35</td><td>54</td><td>77</td></tr>
+          <tr><td>Ticket médio (Clone 400ml base)</td><td>R$ 33,99</td><td>R$ 33,99</td><td>R$ 35,00</td><td>R$ 35,00</td></tr>
+          <tr><td>Receita atribuída ao digital</td><td>R$ 680</td><td>R$ 1.190</td><td>R$ 1.890</td><td>R$ 2.695</td></tr>
+          <tr class="roas-row"><td>ROAS estimado</td><td>1,4x</td><td>2,4x</td><td>3,8x</td><td>5,4x</td></tr>
+        </tbody>
+      </table>
+      <div class="alerta" style="margin-top:16px">
+        <span class="alerta-i">📌</span>
+        <span>Cenário conservador assume CTR médio de <strong>1,5%</strong>, CPC de <strong>R$ 1,00</strong> e que 60 dias são suficientes para alcançar ROAS positivo sustentável. O ROAS abaixo de 2x nas primeiras 2 semanas é <strong>normal e esperado</strong> — o algoritmo ainda está aprendendo.</span>
+      </div>
+    </div>
+
+    <!-- MODERADO -->
+    <div class="proj-panel fi" id="tab-moderado">
+      <table class="proj-table">
+        <thead>
+          <tr>
+            <th>Métrica</th>
+            <th>Sem. 1–2</th>
+            <th>Sem. 3–4</th>
+            <th>Sem. 5–6</th>
+            <th>Sem. 7–8</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Verba investida (semana)</td><td>R$ 500</td><td>R$ 500</td><td>R$ 500</td><td>R$ 500</td></tr>
+          <tr><td>Cliques no cardápio</td><td>700</td><td>1.000</td><td>1.300</td><td>1.600</td></tr>
+          <tr><td>Taxa de conversão (cardápio→pedido)</td><td>5%</td><td>6%</td><td>8%</td><td>10%</td></tr>
+          <tr><td>Pedidos via anúncio</td><td>35</td><td>60</td><td>104</td><td>160</td></tr>
+          <tr><td>Ticket médio (mix Clone)</td><td>R$ 33,99</td><td>R$ 35,00</td><td>R$ 36,00</td><td>R$ 36,00</td></tr>
+          <tr><td>Receita atribuída ao digital</td><td>R$ 1.190</td><td>R$ 2.100</td><td>R$ 3.744</td><td>R$ 5.760</td></tr>
+          <tr class="roas-row"><td>ROAS estimado</td><td>2,4x</td><td>4,2x</td><td>7,5x</td><td>11,5x</td></tr>
+        </tbody>
+      </table>
+      <div class="dica" style="margin-top:16px">
+        <span style="font-size:17px;flex-shrink:0">🎯</span>
+        <span>Cenário moderado assume CTR de <strong>2,0–2,5%</strong> e um cardápio Brendi bem otimizado. Alcançável a partir da <strong>Semana 3</strong> com os criativos certos e o Clone 400ml como âncora dos anúncios.</span>
+      </div>
+    </div>
+
+    <!-- OTIMISTA -->
+    <div class="proj-panel fi" id="tab-otimista">
+      <table class="proj-table">
+        <thead>
+          <tr>
+            <th>Métrica</th>
+            <th>Sem. 1–2</th>
+            <th>Sem. 3–4</th>
+            <th>Sem. 5–6</th>
+            <th>Sem. 7–8</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Verba investida (semana)</td><td>R$ 500</td><td>R$ 500</td><td>R$ 500</td><td>R$ 500</td></tr>
+          <tr><td>Cliques no cardápio</td><td>1.000</td><td>1.500</td><td>2.000</td><td>2.500</td></tr>
+          <tr><td>Taxa de conversão (cardápio→pedido)</td><td>6%</td><td>8%</td><td>10%</td><td>12%</td></tr>
+          <tr><td>Pedidos via anúncio</td><td>60</td><td>120</td><td>200</td><td>300</td></tr>
+          <tr><td>Ticket médio (mix Clone)</td><td>R$ 35,00</td><td>R$ 37,00</td><td>R$ 38,00</td><td>R$ 40,00</td></tr>
+          <tr><td>Receita atribuída ao digital</td><td>R$ 2.100</td><td>R$ 4.440</td><td>R$ 7.600</td><td>R$ 12.000</td></tr>
+          <tr class="roas-row"><td>ROAS estimado</td><td>4,2x</td><td>8,9x</td><td>15,2x</td><td>24,0x</td></tr>
+        </tbody>
+      </table>
+      <div class="dica" style="margin-top:16px">
+        <span style="font-size:17px;flex-shrink:0">🚀</span>
+        <span>Cenário otimista assume CTR acima de <strong>3%</strong>, Pixel instalado e dados de lookalike de alta qualidade. Exige criativos excepcionais, cardápio com ótima UX e operação capaz de absorver o volume de pedidos gerado.</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+  </div>
+</section>
+
+<!-- CRIATIVOS -->
+<section id="criativos">
+  <div class="wrap">
+    <p class="sec-tag" style="color:var(--coral)">Produção</p>
+    <h2 class="sec-title">Copys e Criativos para o Clone</h2>
+    <p class="sec-desc">Roteiros e textos prontos para os anúncios. Todos construídos em torno do argumento central do Clone: dois copos, metade do preço por pessoa.</p>
+
+    <div class="copy-grid fi">
+
+      <div class="copy-card">
+        <div class="copy-header" style="background:var(--roxo-m)">🎬 Vídeo ASMR — Dois Copos (20s)</div>
+        <div class="copy-body">
+          <div class="copy-headline">Seu Clone chegou.</div>
+          <div class="copy-text">Cena 1 (0–4s): close no açaí sendo despejado nos dois copos ao mesmo tempo, lado a lado.<br>
+          Cena 2 (4–10s): cada topping sendo adicionado em câmera lenta, em sincronia nos dois copos.<br>
+          Cena 3 (10–16s): câmera abre, revelando os dois copos completos e iguais.<br>
+          Cena 4 (16–20s): texto na tela — "2 copos. R$ 33,99. Peça agora."</div>
+          <span class="copy-cta">Ver Cardápio</span>
+          <div class="copy-tag">Formato: Reels 9:16 · Sem narração · Áudio ASMR</div>
+        </div>
+      </div>
+
+      <div class="copy-card">
+        <div class="copy-header" style="background:var(--coral)">📸 Imagem Estática — Clone 400ml</div>
+        <div class="copy-body">
+          <div class="copy-headline">2 copos de açaí por R$ 16,99 cada.</div>
+          <div class="copy-text">
+            <strong>Headline:</strong> "Clone de Açaí 400ml — 2 copos por R$ 33,99"<br>
+            <strong>Texto do anúncio:</strong> Você + alguém que você gosta. Monte seu copo: 1 creme, 2 complementos, 1 cobertura e 1 fruta. Dois iguais, pelo melhor preço. Só no Açaí Sete Colinas.<br><br>
+            <strong>Visual:</strong> Dois copos lado a lado em fundo branco limpo. Preço em destaque. Sem poluição.
+          </div>
+          <span class="copy-cta">Pedir Agora</span>
+          <div class="copy-tag">Formato: 1:1 para Feed · 4:5 para Feed também</div>
+        </div>
+      </div>
+
+      <div class="copy-card">
+        <div class="copy-header" style="background:var(--amber)">🎠 Carrossel — Todos os Tamanhos</div>
+        <div class="copy-body">
+          <div class="copy-headline">Qual Clone é o seu?</div>
+          <div class="copy-text">
+            <strong>Slide 1 (capa):</strong> "CLONE DE AÇAÍ — 2 copos, 1 preço" + visual dos dois copos<br>
+            <strong>Slide 2:</strong> Clone 200ml — "R$ 17,99 · Ideal para um lanche rápido"<br>
+            <strong>Slide 3:</strong> Clone 400ml ⭐ — "R$ 33,99 · O mais pedido. R$ 16,99 por pessoa"<br>
+            <strong>Slide 4:</strong> Clone 770ml — "R$ 53,99 · Para quem quer muito açaí"<br>
+            <strong>Slide 5 (CTA):</strong> "Monte o seu agora" + botão do cardápio
+          </div>
+          <span class="copy-cta">Ver Cardápio</span>
+          <div class="copy-tag">Formato: Carrossel 1:1 · 5 slides · CTA no último</div>
+        </div>
+      </div>
+
+      <div class="copy-card">
+        <div class="copy-header" style="background:var(--verde)">⚡ Retargeting — Urgência</div>
+        <div class="copy-body">
+          <div class="copy-headline">Seu Clone ainda está te esperando.</div>
+          <div class="copy-text">
+            <strong>Texto do anúncio:</strong> Você viu, quase pediu. Hoje é o dia certo. Clone de Açaí 400ml — 2 copos de açaí artesanal por só R$ 33,99. Monta do jeito que você quiser.<br><br>
+            <strong>Variação urgência:</strong> "Esse fim de semana: Clone 400ml com entrega rápida. R$ 33,99 pelos 2 copos. Abre o cardápio e monta o seu."<br><br>
+            <strong>Público:</strong> Visitantes do cardápio nos últimos 7 dias que não finalizaram pedido.
+          </div>
+          <span class="copy-cta">Pedir Agora</span>
+          <div class="copy-tag">Formato: Stories + Reels · Público de retargeting</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="dica fi" style="margin-top:8px">
+      <span style="font-size:17px;flex-shrink:0">💡</span>
+      <span><strong>O argumento central de todos os anúncios:</strong> Sempre dividir o preço por 2 na comunicação. "R$ 33,99 pelos 2 copos" soa caro. "R$ 16,99 por pessoa" soa irresistível. Esse frame deve estar em todos os criativos — headline, legenda e tela final do vídeo.</span>
+    </div>
+    <div class="divider"></div>
+  </div>
+</section>
+
+<!-- KPIs -->
+<section id="kpis">
+  <div class="wrap">
+    <p class="sec-tag" style="color:var(--azul)">Mensuração</p>
+    <h2 class="sec-title">KPIs para Acompanhar</h2>
+    <p class="sec-desc">Métricas semanais que guiam as decisões de otimização da verba. Com as UTMs configuradas no link do cardápio, você tem visibilidade completa de cada campanha.</p>
+
+    <div class="met-grid fi">
+      <div class="met-card">
+        <div class="met-val" style="color:var(--roxo)">≥ 1,5%</div>
+        <div class="met-name">CTR mínimo aceitável</div>
+        <span class="met-bench" style="background:var(--roxo-lt);color:var(--roxo)">Abaixo → troca criativo</span>
+      </div>
+      <div class="met-card">
+        <div class="met-val" style="color:var(--coral)">≤ R$ 1,50</div>
+        <div class="met-name">CPC meta (custo/clique)</div>
+        <span class="met-bench" style="background:var(--coral-lt);color:var(--coral)">Alto → revisa segmentação</span>
+      </div>
+      <div class="met-card">
+        <div class="met-val" style="color:var(--amber)">≤ 3,0</div>
+        <div class="met-name">Frequência máxima</div>
+        <span class="met-bench" style="background:var(--amber-lt);color:var(--amber)">Acima → novo criativo</span>
+      </div>
+      <div class="met-card">
+        <div class="met-val" style="color:var(--verde)">≥ 3x</div>
+        <div class="met-name">ROAS meta (Dia 60)</div>
+        <span class="met-bench" style="background:var(--verde-lt);color:var(--verde)">Meta dos 60 dias</span>
+      </div>
+    </div>
+
+    <table class="combo-table fi">
+      <thead>
+        <tr>
+          <th>KPI</th>
+          <th>O que é</th>
+          <th>Meta para o Clone</th>
+          <th>Se estiver fora — o que fazer</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>CTR</strong></td>
+          <td>% de quem clica no anúncio</td>
+          <td><span class="badge badge-verde">1,5% – 3,5%</span></td>
+          <td>Abaixo de 1%: pausar e trocar o criativo em até 7 dias</td>
+        </tr>
+        <tr>
+          <td><strong>CPC</strong></td>
+          <td>Custo por clique no cardápio</td>
+          <td><span class="badge badge-verde">R$ 0,50 – R$ 1,50</span></td>
+          <td>Alto: ampliar público ou mudar criativo</td>
+        </tr>
+        <tr>
+          <td><strong>CPM</strong></td>
+          <td>Custo por 1.000 impressões</td>
+          <td><span class="badge badge-verde">R$ 8 – R$ 22</span></td>
+          <td>Alto: público muito restrito — ampliar raio ou faixa etária</td>
+        </tr>
+        <tr>
+          <td><strong>Frequência</strong></td>
+          <td>Vezes que o mesmo usuário viu</td>
+          <td><span class="badge badge-verde">1,5 – 3,0</span></td>
+          <td>Acima de 3: novo criativo ou expandir público</td>
+        </tr>
+        <tr>
+          <td><strong>Conv. cardápio</strong></td>
+          <td>Visitas que viram pedido</td>
+          <td><span class="badge badge-verde">5% – 12%</span></td>
+          <td>Baixo: revisar UX do cardápio e clareza da oferta do Clone</td>
+        </tr>
+        <tr>
+          <td><strong>ROAS</strong></td>
+          <td>Receita ÷ investimento em ads</td>
+          <td><span class="badge badge-verde">≥ 3x no Dia 60</span></td>
+          <td>Abaixo de 2x no Dia 30: revisão completa de estratégia</td>
+        </tr>
+        <tr>
+          <td><strong>CAC</strong></td>
+          <td>Custo para adquirir 1 cliente</td>
+          <td><span class="badge badge-verde">R$ 15 – R$ 35</span></td>
+          <td>Alto: aumentar retargeting e lookalike, reduzir aquisição fria</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top:28px;background:#fff;border:1px solid var(--borda);border-radius:14px;overflow:hidden" class="fi">
+      <div style="padding:14px 20px;background:var(--roxo);color:#fff;font-family:'Syne',sans-serif;font-size:13px;font-weight:700">
+        Rotina de Otimização Semanal
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr">
+        <div style="padding:16px 18px;border-right:1px solid var(--borda)">
+          <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--roxo);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Segunda</div>
+          <ul style="list-style:none;font-size:12px;color:var(--cinza);display:flex;flex-direction:column;gap:6px">
+            <li>→ Verificar CTR e CPC de cada anúncio</li>
+            <li>→ Pausar criativos com CTR &lt; 1%</li>
+            <li>→ Identificar o criativo vencedor</li>
+          </ul>
+        </div>
+        <div style="padding:16px 18px;border-right:1px solid var(--borda)">
+          <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--coral);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Quarta</div>
+          <ul style="list-style:none;font-size:12px;color:var(--cinza);display:flex;flex-direction:column;gap:6px">
+            <li>→ Ajustar verba entre conjuntos</li>
+            <li>→ Verificar frequência de cada grupo</li>
+            <li>→ Nunca subir mais de 30% de uma vez</li>
+          </ul>
+        </div>
+        <div style="padding:16px 18px;border-right:1px solid var(--borda)">
+          <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Sexta</div>
+          <ul style="list-style:none;font-size:12px;color:var(--cinza);display:flex;flex-direction:column;gap:6px">
+            <li>→ Subir novos criativos da semana</li>
+            <li>→ Ativar anúncio de fim de semana</li>
+            <li>→ Confirmar cardápio atualizado</li>
+          </ul>
+        </div>
+        <div style="padding:16px 18px">
+          <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--verde);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Fim do mês</div>
+          <ul style="list-style:none;font-size:12px;color:var(--cinza);display:flex;flex-direction:column;gap:6px">
+            <li>→ ROAS consolidado do mês</li>
+            <li>→ Clone mais vendido via anúncio</li>
+            <li>→ Planejar criativos do próximo mês</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="divider"></div>
+  </div>
+</section>
+
+<!-- CRONOGRAMA -->
+<section id="cronograma">
+  <div class="wrap">
+    <p class="sec-tag" style="color:var(--verde)">Execução</p>
+    <h2 class="sec-title">Cronograma de 60 Dias</h2>
+    <p class="sec-desc">Semana a semana, o que lançar, o que analisar e o que escalar. Focado exclusivamente nas ações de ads.</p>
+
+    <div class="cron-wrap fi">
+      <div class="cron-semana">
+        <div class="cron-header" style="background:var(--roxo-m)">Semana 1 — Dias 1 a 7</div>
+        <ul class="cron-items">
+          <li class="cron-item">Confirmar Pixel do Meta instalado no Brendi</li>
+          <li class="cron-item">Subir Campanha 1 com Clone 400ml como foco · raio 5 km · 18–45 anos</li>
+          <li class="cron-item">3 criativos iniciais: vídeo ASMR dos dois copos, imagem estática, carrossel de tamanhos</li>
+          <li class="cron-item">Ativar agendamento nos horários de pico: 11h–13h e 17h–21h</li>
+          <li class="cron-item">Copys de anúncio com frame "R$ 16,99 por pessoa" em todos</li>
+        </ul>
+      </div>
+
+      <div class="cron-semana">
+        <div class="cron-header" style="background:var(--roxo)">Semana 2 — Dias 8 a 14</div>
+        <ul class="cron-items">
+          <li class="cron-item">Primeira análise: CTR, CPC e frequência de cada criativo</li>
+          <li class="cron-item">Pausar criativos com CTR abaixo de 1%</li>
+          <li class="cron-item">Duplicar e criar variação do criativo vencedor (mudar headline ou visual)</li>
+          <li class="cron-item">Testar anúncio de urgência de fim de semana: "Clone 400ml · R$ 33,99 · Só esse fim de semana"</li>
+          <li class="cron-item">Verificar se o link do cardápio está abrindo rápido no celular</li>
+        </ul>
+      </div>
+
+      <div class="cron-semana">
+        <div class="cron-header" style="background:var(--coral)">Semana 3 — Dias 15 a 21</div>
+        <ul class="cron-items">
+          <li class="cron-item">Subir Campanha 2 — retargeting de visitantes dos últimos 7 dias com copy "Seu Clone ainda está te esperando"</li>
+          <li class="cron-item">Ajustar verba: 60% aquisição · 25% retargeting · 15% ainda em testes</li>
+          <li class="cron-item">Lançar carrossel com todos os tamanhos do Clone e preços</li>
+          <li class="cron-item">Testar clone 770ml como anúncio premium para público de maior renda</li>
+          <li class="cron-item">Criar conjunto segmentado por interesse: "delivery", "açaí", "alimentação saudável"</li>
+        </ul>
+      </div>
+
+      <div class="cron-semana">
+        <div class="cron-header" style="background:var(--coral)">Semana 4 — Dias 22 a 30</div>
+        <ul class="cron-items">
+          <li class="cron-item">Segunda análise completa: ROAS acumulado do mês e Clone mais vendido via ads</li>
+          <li class="cron-item">Escalar budget do melhor conjunto em 20% se ROAS &gt; 2x</li>
+          <li class="cron-item">Lançar Campanha 3 (Lookalike 1%) com criativo vencedor do mês</li>
+          <li class="cron-item">Ampliar raio geográfico para 8 km após validar o de 5 km</li>
+          <li class="cron-item">Gravar novo vídeo ASMR — variação com foco no topping mais pedido</li>
+        </ul>
+      </div>
+
+      <div class="cron-semana">
+        <div class="cron-header" style="background:var(--verde)">Semana 5–6 — Dias 31 a 45</div>
+        <ul class="cron-items">
+          <li class="cron-item">Manter as 3 campanhas ativas com ajuste semanal de verba</li>
+          <li class="cron-item">Lançar anúncio sazonal se houver data relevante no período (São João, feriado, etc.)</li>
+          <li class="cron-item">Testar Clone 200ml como isca de entrada para público frio de baixo CPC</li>
+          <li class="cron-item">Testar vídeo depoimento de cliente real pedindo o Clone</li>
+          <li class="cron-item">Configurar regra de automação: pausa automática se CTR &lt; 1% após 7 dias</li>
+        </ul>
+      </div>
+
+      <div class="cron-semana">
+        <div class="cron-header" style="background:var(--verde)">Semana 7–8 — Dias 46 a 60</div>
+        <ul class="cron-items">
+          <li class="cron-item">Revisão do ROAS acumulado dos 60 dias — meta: ≥ 3x</li>
+          <li class="cron-item">Identificar os 2 criativos com melhor desempenho para escalar no próximo ciclo</li>
+          <li class="cron-item">Mapear o Clone mais pedido via anúncio para concentrar verba no próximo mês</li>
+          <li class="cron-item">Planejar criativos e calendário sazonal do próximo trimestre</li>
+          <li class="cron-item">Apresentar relatório de resultado para o cliente: pedidos, receita, ROAS e CAC</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="alerta fi" style="margin-top:8px">
+      <span class="alerta-i">⚠️</span>
+      <span><strong>Importante para a agência:</strong> Como o cliente já está na carteira, a produção dos criativos e o gerenciamento das campanhas já estão incluídos no escopo do serviço. O plano acima assume que a agência entrega todos os criativos semanalmente e reporta os KPIs nas revisões de segunda e fim de mês.</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Açaí Sete Colinas</strong> · Garanhuns, Pernambuco<br>
+  Plano de Performance — Clone de Açaí · R$ 2.000/mês em Ads · 60 Dias · 2025
+</footer>
+
+<script>
+// Tabs de projeção
+function showTab(id, btn) {
+  document.querySelectorAll('.proj-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.proj-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Fade-in on scroll
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('v');
+    const kids = e.target.querySelectorAll(
+      '.clone-card,.verba-card,.met-card,.copy-card,.cron-semana,.dist-legend-item'
+    );
+    kids.forEach((k, i) => {
+      k.style.opacity = '0';
+      k.style.transform = 'translateY(14px)';
+      k.style.transition = 'opacity .45s ease, transform .45s ease';
+      setTimeout(() => { k.style.opacity='1'; k.style.transform='translateY(0)'; }, i*55+60);
+    });
+  });
+}, { threshold: 0.07 });
+document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+
+// Nav active
+const secs = document.querySelectorAll('section[id]');
+const nas = document.querySelectorAll('.na');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  secs.forEach(s => { if (window.scrollY >= s.offsetTop - 90) cur = s.id; });
+  nas.forEach(n => {
+    const active = n.getAttribute('href') === '#' + cur;
+    n.style.color = active ? 'var(--roxo)' : '';
+    n.style.borderColor = active ? 'var(--roxo)' : 'transparent';
+  });
+});
+
+// Dist bar animate
+setTimeout(() => {
+  document.querySelectorAll('.dist-seg').forEach(s => { s.style.transition='width 1.2s ease'; });
+}, 300);
+</script>
+</body>
+</html>
